@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Scale, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +35,7 @@ export function Header() {
           href="/"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--fg)]"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--primary)] text-[var(--primary-fg)]">
-            <Scale className="h-3.5 w-3.5" />
-          </span>
+          <Image src="/logo.svg" alt="" width={24} height={24} className="shrink-0" />
           <span>ModelMatch AI</span>
           <span className="hidden rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono-num text-[10px] font-normal text-[var(--fg-muted)] sm:inline-block">
             evidence engine
