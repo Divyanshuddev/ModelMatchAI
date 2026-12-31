@@ -1,0 +1,73 @@
+services:
+  - type: web
+    name: modelmatchai-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    region: oregon
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.9"
+      - key: APP_NAME
+        value: ModelMatchAI
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: LOG_LEVEL
+        value: INFO
+      # Neon PostgreSQL (supply manually in Render Dashboard — no second DB provisioned here)
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_DATABASE_URL
+        sync: false
+      # Frontend & strict CORS (no wildcard '*' allowed in production)
+      - key: FRONTEND_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # Internal AI analysis model (optional — deterministic fallback works without keys)
+      - key: AI_ENABLED
+        value: "false"
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: AI_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_TEMPERATURE
+        value: "0.1"
+      - key: AI_MAX_TOKENS
+        value: "2048"
+      - key: AI_TIMEOUT_SECONDS
+        value: "30"
+      - key: AI_MAX_RETRIES
+        value: "2"
+      - key: AI_FALLBACK_ENABLED
+        value: "true"
+      # External model metadata providers (optional; separate from AI inference)
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: HUGGINGFACE_BASE_URL
+        value: https://huggingface.co
+      - key: HUGGINGFACE_TOKEN
+        sync: false
+      # Caching, timeouts, retries & abuse protection
+      - key: MODEL_CACHE_TTL_SECONDS
+        value: "86400"
+      - key: EXTERNAL_API_TIMEOUT_SECONDS
+        value: "20"
+      - key: EXTERNAL_API_MAX_RETRIES
+        value: "2"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: AI_RATE_LIMIT_PER_MINUTE
+        value: "30"

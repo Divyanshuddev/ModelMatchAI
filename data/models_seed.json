@@ -1,0 +1,461 @@
+{
+  "providers": [
+    {"slug": "openai", "name": "OpenAI", "website_url": "https://platform.openai.com", "is_local": false},
+    {"slug": "anthropic", "name": "Anthropic", "website_url": "https://docs.anthropic.com", "is_local": false},
+    {"slug": "google", "name": "Google AI", "website_url": "https://ai.google.dev", "is_local": false},
+    {"slug": "deepseek", "name": "DeepSeek", "website_url": "https://platform.deepseek.com", "is_local": false},
+    {"slug": "mistral", "name": "Mistral AI", "website_url": "https://mistral.ai", "is_local": false},
+    {"slug": "qwen", "name": "Qwen / Alibaba", "website_url": "https://qwenlm.github.io", "is_local": false},
+    {"slug": "openrouter", "name": "OpenRouter", "website_url": "https://openrouter.ai", "is_local": false},
+    {"slug": "ollama", "name": "Ollama", "website_url": "https://ollama.com", "is_local": true},
+    {"slug": "lm_studio", "name": "LM Studio", "website_url": "https://lmstudio.ai", "is_local": true},
+    {"slug": "vllm", "name": "vLLM", "website_url": "https://vllm.ai", "is_local": true}
+  ],
+  "benchmarks": [
+    {
+      "slug": "aider-polyglot",
+      "name": "Aider Polyglot Benchmark",
+      "category": "coding",
+      "metric_unit": "%",
+      "higher_is_better": true,
+      "official_url": "https://aider.chat/docs/leaderboards/",
+      "description": "225 Exercism coding exercises across C++, Go, Java, JavaScript, Python, and Rust run in the Aider harness."
+    }
+  ],
+  "models": [
+    {
+      "slug": "openai-gpt-4-1",
+      "name": "GPT-4.1",
+      "canonical_id": "openai/gpt-4.1",
+      "developer": "OpenAI",
+      "family": "GPT-4.1",
+      "version": "4.1",
+      "license_name": "Proprietary",
+      "open_weight": "not_supported",
+      "parameter_count_label": "Undisclosed",
+      "architecture": "Multimodal transformer",
+      "context_window": 1047576,
+      "max_output_tokens": 32768,
+      "input_modalities": ["text", "image", "file"],
+      "output_modalities": ["text"],
+      "local_available": "not_supported",
+      "cpu_compatible": "not_applicable",
+      "gpu_required": "not_applicable",
+      "best_use_case": "Long-context coding, debugging, and tool-using applications",
+      "description": "1M-context multimodal model from OpenAI with native tool calling and structured outputs.",
+      "official_url": "https://platform.openai.com/docs/models",
+      "limitations": ["Proprietary cloud API only (cannot run offline/locally)", "Non-reasoning flag in OpenRouter catalog"],
+      "aliases": ["gpt-4.1", "GPT-4.1", "openai/gpt-4.1"],
+      "capabilities": {
+        "coding": "supported", "debugging": "supported", "reasoning": "partial",
+        "math": "partial", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "openai", "id": "gpt-4.1", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "openai/gpt-4.1", "tools": "supported", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 2.0, "output": 8.0, "cached": 0.5, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"},
+        {"url": "https://platform.openai.com/docs/models", "type": "official_docs", "title": "OpenAI Models Docs"}
+      ]
+    },
+    {
+      "slug": "openai-gpt-4-1-mini",
+      "name": "GPT-4.1 Mini",
+      "canonical_id": "openai/gpt-4.1-mini",
+      "developer": "OpenAI",
+      "family": "GPT-4.1",
+      "version": "4.1-mini",
+      "license_name": "Proprietary",
+      "open_weight": "not_supported",
+      "parameter_count_label": "Undisclosed",
+      "architecture": "Multimodal transformer",
+      "context_window": 1047576,
+      "max_output_tokens": 32768,
+      "input_modalities": ["text", "image", "file"],
+      "output_modalities": ["text"],
+      "local_available": "not_supported",
+      "cpu_compatible": "not_applicable",
+      "gpu_required": "not_applicable",
+      "best_use_case": "Low-cost daily coding, tool calling, and 1M-context tasks",
+      "description": "Fast, economical 1M-context variant in the GPT-4.1 family.",
+      "official_url": "https://platform.openai.com/docs/models",
+      "limitations": ["Cloud-only proprietary API", "Weaker deep debugging on complex bugs than flagship models"],
+      "aliases": ["gpt-4.1-mini", "GPT-4.1 Mini", "openai/gpt-4.1-mini"],
+      "capabilities": {
+        "coding": "supported", "debugging": "partial", "reasoning": "partial",
+        "math": "partial", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "openai", "id": "gpt-4.1-mini", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "openai/gpt-4.1-mini", "tools": "supported", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 0.4, "output": 1.6, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"}
+      ]
+    },
+    {
+      "slug": "anthropic-claude-sonnet-4-5",
+      "name": "Claude Sonnet 4.5",
+      "canonical_id": "anthropic/claude-sonnet-4.5",
+      "developer": "Anthropic",
+      "family": "Claude 4",
+      "version": "4.5",
+      "license_name": "Proprietary",
+      "open_weight": "not_supported",
+      "parameter_count_label": "Undisclosed",
+      "architecture": "Multimodal reasoning transformer",
+      "context_window": 1000000,
+      "max_output_tokens": 64000,
+      "input_modalities": ["text", "image", "file"],
+      "output_modalities": ["text"],
+      "local_available": "not_supported",
+      "cpu_compatible": "not_applicable",
+      "gpu_required": "not_applicable",
+      "best_use_case": "Complex coding, agentic tool calling, and extended reasoning",
+      "description": "Anthropic's 1M-context reasoning and coding model with strong tool calling and structured outputs.",
+      "official_url": "https://docs.anthropic.com",
+      "limitations": ["Proprietary cloud API only", "Higher output cost ($15/1M tokens) than budget models"],
+      "aliases": ["claude sonnet 4", "claude sonnet 4.5", "claude-sonnet-4.5", "anthropic/claude-sonnet-4.5"],
+      "capabilities": {
+        "coding": "supported", "debugging": "supported", "reasoning": "supported",
+        "math": "supported", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "anthropic", "id": "claude-sonnet-4-5", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "anthropic/claude-sonnet-4.5", "tools": "supported", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 3.0, "output": 15.0, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"},
+        {"url": "https://docs.anthropic.com", "type": "official_docs", "title": "Anthropic Docs"}
+      ]
+    },
+    {
+      "slug": "anthropic-claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "canonical_id": "anthropic/claude-sonnet-4.6",
+      "developer": "Anthropic",
+      "family": "Claude 4",
+      "version": "4.6",
+      "license_name": "Proprietary",
+      "open_weight": "not_supported",
+      "parameter_count_label": "Undisclosed",
+      "architecture": "Multimodal reasoning transformer",
+      "context_window": 1000000,
+      "max_output_tokens": 128000,
+      "input_modalities": ["text", "image", "file"],
+      "output_modalities": ["text"],
+      "local_available": "not_supported",
+      "cpu_compatible": "not_applicable",
+      "gpu_required": "not_applicable",
+      "best_use_case": "Long-output coding, deep reasoning, and autonomous agents",
+      "description": "1M-context Claude 4.6 Sonnet model supporting 128k output tokens, reasoning, tools, and structured outputs.",
+      "official_url": "https://docs.anthropic.com",
+      "limitations": ["Proprietary cloud API only", "$3/$15 per 1M token reference pricing"],
+      "aliases": ["claude sonnet 4.6", "claude-sonnet-4.6", "anthropic/claude-sonnet-4.6"],
+      "capabilities": {
+        "coding": "supported", "debugging": "supported", "reasoning": "supported",
+        "math": "supported", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "anthropic", "id": "claude-sonnet-4-6", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "anthropic/claude-sonnet-4.6", "tools": "supported", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 3.0, "output": 15.0, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"}
+      ]
+    },
+    {
+      "slug": "google-gemini-2-5-pro",
+      "name": "Gemini 2.5 Pro",
+      "canonical_id": "google/gemini-2.5-pro",
+      "developer": "Google",
+      "family": "Gemini 2.5",
+      "version": "2.5 Pro",
+      "license_name": "Proprietary",
+      "open_weight": "not_supported",
+      "parameter_count_label": "Undisclosed",
+      "architecture": "Multimodal reasoning transformer",
+      "context_window": 1048576,
+      "max_output_tokens": 65536,
+      "input_modalities": ["text", "image", "audio", "video", "file"],
+      "output_modalities": ["text"],
+      "local_available": "not_supported",
+      "cpu_compatible": "not_applicable",
+      "gpu_required": "not_applicable",
+      "best_use_case": "Research, multimodal analysis, math reasoning, and large repos",
+      "description": "Google's 1M-context multimodal reasoning model with native audio/video/image inputs and tool calling.",
+      "official_url": "https://ai.google.dev",
+      "limitations": ["Proprietary cloud API only", "Reference API pricing varies by tier/prompt size — check official Google pricing"],
+      "aliases": ["gemini 2.5 pro", "gemini-2.5-pro", "google/gemini-2.5-pro"],
+      "capabilities": {
+        "coding": "supported", "debugging": "supported", "reasoning": "supported",
+        "math": "supported", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "google", "id": "gemini-2.5-pro", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "google/gemini-2.5-pro", "tools": "supported", "streaming": "supported"}
+      ],
+      "pricing": [],
+      "benchmarks": [
+        {"slug": "aider-polyglot", "score": 83.1, "source_type": "official_vendor", "eval_notes": "Gemini 2.5 Pro (32k think) in Aider harness", "test_date": "2025-06-01", "url": "https://aider.chat/docs/leaderboards/"}
+      ],
+      "sources": [
+        {"url": "https://ai.google.dev", "type": "official_docs", "title": "Google AI Studio Docs"},
+        {"url": "https://aider.chat/docs/leaderboards/", "type": "benchmark_report", "title": "Aider Polyglot Leaderboard"}
+      ]
+    },
+    {
+      "slug": "deepseek-deepseek-chat",
+      "name": "DeepSeek V3",
+      "canonical_id": "deepseek/deepseek-chat",
+      "developer": "DeepSeek",
+      "family": "DeepSeek V3",
+      "version": "V3",
+      "license_name": "DeepSeek License / MIT (V3-0324)",
+      "open_weight": "supported",
+      "parameter_count_label": "MoE (see model card)",
+      "architecture": "Mixture-of-Experts transformer",
+      "context_window": 163840,
+      "max_output_tokens": 16000,
+      "input_modalities": ["text"],
+      "output_modalities": ["text"],
+      "local_available": "config_dependent",
+      "cpu_compatible": "not_supported",
+      "gpu_required": "supported",
+      "inference_engines": ["vLLM", "SGLang"],
+      "best_use_case": "Ultra-low-cost API coding, automation, and general text tasks",
+      "description": "High-efficiency MoE model offering 163,840 context window and tool calling at ~$0.26/$1.03 per 1M tokens on OpenRouter.",
+      "official_url": "https://platform.deepseek.com",
+      "limitations": ["Text-only (no native vision input)", "Self-hosting requires multi-GPU server hardware"],
+      "aliases": ["deepseek v3", "deepseek-chat", "deepseek/deepseek-chat"],
+      "capabilities": {
+        "coding": "supported", "debugging": "supported", "reasoning": "partial",
+        "math": "partial", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "not_supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "deepseek", "id": "deepseek-chat", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "deepseek/deepseek-chat", "tools": "supported", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 0.2574, "output": 1.0287, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"}
+      ]
+    },
+    {
+      "slug": "qwen-qwen-2-5-coder-7b",
+      "name": "Qwen2.5-Coder-7B-Instruct",
+      "canonical_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "developer": "Qwen / Alibaba",
+      "family": "Qwen2.5-Coder",
+      "version": "2.5-Coder-7B",
+      "license_name": "Apache-2.0",
+      "open_weight": "supported",
+      "parameter_count_billions": 7.0,
+      "parameter_count_label": "7B",
+      "architecture": "Dense decoder-only coding transformer",
+      "context_window": 32768,
+      "input_modalities": ["text"],
+      "output_modalities": ["text"],
+      "local_available": "supported",
+      "quantization_options": ["GGUF Q4_K_M (~4.7GB)", "GGUF Q8_0"],
+      "estimated_ram_gb": 8.0,
+      "estimated_vram_gb": 6.0,
+      "cpu_compatible": "supported",
+      "gpu_required": "not_supported",
+      "inference_engines": ["Ollama", "LM Studio", "vLLM", "llama.cpp"],
+      "best_use_case": "Local offline coding on 8–16GB RAM laptops",
+      "description": "Apache-2.0 open-weight 7B coding model runnable locally via Ollama or LM Studio with zero API fees.",
+      "official_url": "https://ollama.com/library/qwen2.5-coder",
+      "limitations": ["32k context window smaller than cloud flagships", "Weaker multi-step tool calling than frontier models", "Text-only"],
+      "aliases": ["qwen2.5-coder-7b", "Qwen2.5-Coder-7B", "qwen2.5-coder:7b", "Qwen/Qwen2.5-Coder-7B-Instruct"],
+      "capabilities": {
+        "coding": "supported", "debugging": "partial", "reasoning": "not_supported",
+        "math": "partial", "tool_calling": "partial", "function_calling": "partial",
+        "structured_output": "partial", "streaming": "supported", "vision": "not_supported",
+        "long_context": "partial", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "ollama", "id": "qwen2.5-coder:7b", "tools": "partial", "streaming": "supported"},
+        {"slug": "lm_studio", "id": "Qwen2.5-Coder-7B-Instruct-GGUF", "tools": "partial", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "Local (Ollama / LM Studio)", "input": 0.0, "output": 0.0, "free_tier": true, "notes": "$0 API fees; local compute only."}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://ollama.com/library/qwen2.5-coder", "type": "official_docs", "title": "Ollama Library — qwen2.5-coder"}
+      ]
+    },
+    {
+      "slug": "qwen-qwen-2-5-coder-1-5b",
+      "name": "Qwen2.5-Coder-1.5B-Instruct",
+      "canonical_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "developer": "Qwen / Alibaba",
+      "family": "Qwen2.5-Coder",
+      "version": "2.5-Coder-1.5B",
+      "license_name": "Apache-2.0",
+      "open_weight": "supported",
+      "parameter_count_billions": 1.5,
+      "parameter_count_label": "1.5B",
+      "architecture": "Dense decoder-only coding transformer",
+      "context_window": 32768,
+      "input_modalities": ["text"],
+      "output_modalities": ["text"],
+      "local_available": "supported",
+      "quantization_options": ["GGUF Q4_K_M (~1.0GB)"],
+      "estimated_ram_gb": 4.0,
+      "estimated_vram_gb": 2.0,
+      "cpu_compatible": "supported",
+      "gpu_required": "not_supported",
+      "inference_engines": ["Ollama", "LM Studio", "llama.cpp"],
+      "best_use_case": "Ultra-lightweight CPU-only offline autocomplete & small edits",
+      "description": "Compact Apache-2.0 1.5B coding model that runs fast even on low-RAM CPU-only Ubuntu laptops.",
+      "official_url": "https://ollama.com/library/qwen2.5-coder",
+      "limitations": ["Small 1.5B scale struggles on complex multi-file debugging and autonomous tool calling", "Text-only"],
+      "aliases": ["qwen2.5-coder:1.5b", "qwen2.5-coder-1.5b", "Qwen/Qwen2.5-Coder-1.5B-Instruct"],
+      "capabilities": {
+        "coding": "partial", "debugging": "not_supported", "reasoning": "not_supported",
+        "math": "not_supported", "tool_calling": "partial", "function_calling": "partial",
+        "structured_output": "partial", "streaming": "supported", "vision": "not_supported",
+        "long_context": "partial", "multilingual": "partial", "instruction_following": "partial"
+      },
+      "providers": [
+        {"slug": "ollama", "id": "qwen2.5-coder:1.5b", "tools": "partial", "streaming": "supported"},
+        {"slug": "lm_studio", "id": "Qwen2.5-Coder-1.5B-Instruct-GGUF", "tools": "partial", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "Local (Ollama / LM Studio)", "input": 0.0, "output": 0.0, "free_tier": true, "notes": "$0 API fees; CPU-only viable."}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://ollama.com/library/qwen2.5-coder", "type": "official_docs", "title": "Ollama Library — qwen2.5-coder"}
+      ]
+    },
+    {
+      "slug": "meta-llama-3-3-70b-instruct",
+      "name": "Llama 3.3 70B Instruct",
+      "canonical_id": "meta-llama/Llama-3.3-70B-Instruct",
+      "developer": "Meta",
+      "family": "Llama 3.3",
+      "version": "3.3-70B",
+      "license_name": "Llama 3.3 Community License",
+      "open_weight": "supported",
+      "parameter_count_billions": 70.0,
+      "parameter_count_label": "70B",
+      "architecture": "Dense decoder-only transformer",
+      "context_window": 131072,
+      "max_output_tokens": 32768,
+      "input_modalities": ["text"],
+      "output_modalities": ["text"],
+      "local_available": "config_dependent",
+      "quantization_options": ["GGUF Q4_K_M (~42.5GB)"],
+      "estimated_ram_gb": 48.0,
+      "estimated_vram_gb": 40.0,
+      "cpu_compatible": "partial",
+      "gpu_required": "config_dependent",
+      "inference_engines": ["vLLM", "Ollama", "llama.cpp"],
+      "best_use_case": "Open-weight 70B general reasoning, coding & self-hosted APIs",
+      "description": "Meta's 70B open-weight instruct model with 131k context and tool calling.",
+      "official_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+      "limitations": ["Text-only (no native vision)", "Requires ~48GB RAM/VRAM even 4-bit quantized — not viable locally on 8GB laptops"],
+      "aliases": ["meta-llama/Llama-3.3-70B-Instruct", "llama-3.3-70b", "llama3.3:70b"],
+      "capabilities": {
+        "coding": "supported", "debugging": "supported", "reasoning": "partial",
+        "math": "partial", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "not_supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "openrouter", "id": "meta-llama/llama-3.3-70b-instruct", "tools": "supported", "streaming": "supported"},
+        {"slug": "ollama", "id": "llama3.3:70b", "tools": "partial", "streaming": "supported"},
+        {"slug": "vllm", "id": "meta-llama/Llama-3.3-70B-Instruct", "tools": "config_dependent", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 0.59, "output": 0.79, "cached": 0.295, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"},
+        {"url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct", "type": "model_card", "title": "Hugging Face Model Card"}
+      ]
+    },
+    {
+      "slug": "mistralai-mistral-small-3-1-24b",
+      "name": "Mistral Small 3.1 24B",
+      "canonical_id": "mistralai/mistral-small-3.1-24b-instruct",
+      "developer": "Mistral AI",
+      "family": "Mistral Small",
+      "version": "3.1-24B",
+      "license_name": "Apache-2.0",
+      "open_weight": "supported",
+      "parameter_count_billions": 24.0,
+      "parameter_count_label": "24B",
+      "architecture": "Dense multimodal transformer",
+      "context_window": 128000,
+      "input_modalities": ["text", "image"],
+      "output_modalities": ["text"],
+      "local_available": "config_dependent",
+      "quantization_options": ["GGUF Q4_K_M (~14.3GB)"],
+      "estimated_ram_gb": 18.0,
+      "estimated_vram_gb": 16.0,
+      "cpu_compatible": "partial",
+      "gpu_required": "config_dependent",
+      "inference_engines": ["Ollama", "vLLM", "LM Studio"],
+      "best_use_case": "Low-cost multimodal 24B model with Apache-2.0 open weights",
+      "description": "Fast, Apache-2.0 open-weight 24B model with 128k context, vision, and ~$0.35/$0.56 per 1M API pricing.",
+      "official_url": "https://mistral.ai",
+      "limitations": ["24B local footprint exceeds 8GB laptops"],
+      "aliases": ["mistralai/mistral-small", "mistral-small-3.1", "mistralai/mistral-small-3.1-24b-instruct"],
+      "capabilities": {
+        "coding": "supported", "debugging": "partial", "reasoning": "not_supported",
+        "math": "partial", "tool_calling": "supported", "function_calling": "supported",
+        "structured_output": "supported", "streaming": "supported", "vision": "supported",
+        "long_context": "supported", "multilingual": "supported", "instruction_following": "supported"
+      },
+      "providers": [
+        {"slug": "mistral", "id": "mistral-small-latest", "tools": "supported", "streaming": "supported"},
+        {"slug": "openrouter", "id": "mistralai/mistral-small-3.1-24b-instruct", "tools": "supported", "streaming": "supported"},
+        {"slug": "ollama", "id": "mistral-small3.1:24b", "tools": "config_dependent", "streaming": "supported"}
+      ],
+      "pricing": [
+        {"label": "OpenRouter / Reference API", "input": 0.351, "output": 0.555, "url": "https://openrouter.ai/api/v1/models"}
+      ],
+      "benchmarks": [],
+      "sources": [
+        {"url": "https://openrouter.ai/api/v1/models", "type": "official_api", "title": "OpenRouter Public Models Catalog"}
+      ]
+    }
+  ]
+}

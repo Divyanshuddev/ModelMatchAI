@@ -1,0 +1,41 @@
+# Secrets & local environment files (never commit)
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+backend/.env
+frontend/.env.local
+frontend/.env.production
+frontend/.env.development
+
+# Keep committed example templates
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+!frontend/.env.local.example
+
+# Python / uv
+__pycache__/
+*.pyc
+*.py[cod]
+.venv/
+backend/.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js / Vercel
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+frontend/out/
+.vercel/
+frontend/.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs, local Neon link pointer & OS artifacts
+.neon
+*.log
+.DS_Store

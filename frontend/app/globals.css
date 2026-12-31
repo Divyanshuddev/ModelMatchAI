@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light mode — clean neutral studio counterpart */
+:root {
+  --bg: #f6f6f5;
+  --surface: #ffffff;
+  --surface-elevated: #f2f2f0;
+  --surface-muted: #ecece9;
+  --surface-well: #f7f7f6;
+  --fg: #141414;
+  --fg-secondary: #4a4a4a;
+  --fg-muted: #717171;
+  --border: #e4e4e2;
+  --border-strong: #cfcfcc;
+
+  --primary: #141414;
+  --primary-fg: #ffffff;
+  --primary-hover: #2a2a2a;
+
+  /* Telemetry accents (derived from reference palette, darkened for light-bg legibility) */
+  --accent-blue: #2563eb;
+  --accent-blue-soft: rgba(37, 99, 235, 0.1);
+  --accent-blue-border: rgba(37, 99, 235, 0.28);
+
+  --accent-violet: #6d5cd6;
+  --accent-violet-soft: rgba(109, 92, 214, 0.1);
+  --accent-violet-border: rgba(109, 92, 214, 0.28);
+
+  --accent-teal: #0d9488;
+  --accent-teal-soft: rgba(13, 148, 136, 0.1);
+  --accent-teal-border: rgba(13, 148, 136, 0.28);
+
+  --success: #0f8a62;
+  --success-soft: rgba(15, 138, 98, 0.1);
+  --success-border: rgba(15, 138, 98, 0.28);
+
+  --warning: #b86c14;
+  --warning-soft: rgba(184, 108, 20, 0.1);
+  --warning-border: rgba(184, 108, 20, 0.28);
+
+  --danger: #be3b56;
+  --danger-soft: rgba(190, 59, 86, 0.1);
+  --danger-border: rgba(190, 59, 86, 0.28);
+
+  --grid-line: rgba(0, 0, 0, 0.04);
+  --hatch-bg: rgba(0, 0, 0, 0.03);
+  --hatch-stripe: rgba(0, 0, 0, 0.09);
+  --tile-empty: #e9e9e6;
+}
+
+/* Signature Dark Graphite Observability Palette (exact match to reference) */
+.dark {
+  --bg: #121212;
+  --surface: #191919;
+  --surface-elevated: #212121;
+  --surface-muted: #242424;
+  --surface-well: #141414;
+  --fg: #f4f4f4;
+  --fg-secondary: #b8b8b8;
+  --fg-muted: #7f7f7f;
+  --border: #2a2a2a;
+  --border-strong: #3b3b3b;
+
+  /* Crisp white monochrome primary button (reference Approve CTA) */
+  --primary: #f4f4f4;
+  --primary-fg: #121212;
+  --primary-hover: #ffffff;
+
+  /* Reference telemetry semantic hues */
+  --accent-blue: #6aa3f5;
+  --accent-blue-soft: rgba(106, 163, 245, 0.13);
+  --accent-blue-border: rgba(106, 163, 245, 0.3);
+
+  --accent-violet: #b0a3f5;
+  --accent-violet-soft: rgba(176, 163, 245, 0.14);
+  --accent-violet-border: rgba(176, 163, 245, 0.3);
+
+  --accent-teal: #58c9bc;
+  --accent-teal-soft: rgba(88, 201, 188, 0.13);
+  --accent-teal-border: rgba(88, 201, 188, 0.3);
+
+  --success: #26b385;
+  --success-soft: #162922;
+  --success-border: #224b3c;
+
+  --warning: #dc8c35;
+  --warning-soft: #291e12;
+  --warning-border: #4f371d;
+
+  --danger: #d4657a;
+  --danger-soft: #29171c;
+  --danger-border: #522933;
+
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --hatch-bg: rgba(255, 255, 255, 0.025);
+  --hatch-stripe: rgba(255, 255, 255, 0.085);
+  --tile-empty: #242424;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-mono-num {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid canvas (mirrors the reference backdrop) */
+.canvas-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Diagonal hatched bar for unknown / unverified / waiting slots */
+.bar-hatched {
+  background-color: var(--hatch-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    var(--hatch-stripe) 4px,
+    var(--hatch-stripe) 5.5px
+  );
+  border: 1px solid var(--border-strong);
+}
+
+/* Crisp custom scrollbars for dark graphite tables */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: var(--surface-well);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #454545;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .canvas-grid {
+    background-image: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+  .sticky {
+    position: static !important;
+  }
+}
